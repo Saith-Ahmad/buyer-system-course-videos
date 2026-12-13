@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VCision Control System: Student Lessons Portal
 
-## Getting Started
+Next.js 16 (App Router) video course portal. Students watch for free. Signed-in users comment and ask questions. Admins upload lessons.
 
-First, run the development server:
+## Stack
+
+| Concern | Tool |
+| --- | --- |
+| Framework | Next.js 16 App Router, React 19, TypeScript |
+| Styling | Tailwind CSS v4, light + dark theme (`next-themes`) |
+| Auth | Clerk (Core 3, `@clerk/nextjs` v7) |
+| Database | Neon Postgres + Drizzle ORM (`neon-http` driver) |
+| Video | Cloudinary (signed, chunked, direct browser upload) |
+| Hosting | Vercel |
+
+## Setup
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in every key
+npm run db:push              # creates tables in Neon
+npm run db:seed              # optional: 10 starter modules
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then sign up with the email you put in `ADMIN_EMAILS`, verify it, and open `/admin`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Key | Where |
+| --- | --- |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Clerk dashboard → API Keys |
+| `ADMIN_EMAILS` | Comma separated. Only **verified** emails in this list get admin |
+| `DATABASE_URL` | Neon → Connection string (pooled) |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary → Settings → API Keys |
+| `CLOUDINARY_FOLDER` | Optional, default `vcision/lessons` |
 
-## Learn More
+Add the same variables in Vercel → Project → Settings → Environment Variables.
 
-To learn more about Next.js, take a look at the following resources:
+## Routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Access | Purpose |
+| --- | --- | --- |
+| `/` | Public | Landing page |
+| `/learn` | Public | All modules |
+| `/learn/[module]` | Public | Lessons in a module |
+| `/learn/[module]/[lesson]` | Public (comment = signed in) | Player, module sidebar, Q&A |
+| `/admin` | Admin | Stats, modules CRUD, lessons table, publish toggle |
+| `/admin/upload` | Admin | Upload a lesson |
+| `/sign-in`, `/sign-up` | Public | Clerk |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture notes
 
-## Deploy on Vercel
+- **Upload flow:** the browser asks a server action for a signature (`getUploadSignature`, admin-only), then sends the file straight to Cloudinary in 20 MB chunks (`X-Unique-Upload-Id` + `Content-Range`). The file never passes through Vercel, so the 4.5 MB serverless body limit does not apply. After upload, `createVideo` re-reads the asset from the Cloudinary Admin API so duration, format and size are not trusted from the client.
+- **Authorization:** `src/proxy.ts` (Next 16's renamed middleware) only requires sign-in for `/admin`. The real admin check (`requireAdmin`, `src/lib/auth.ts`) runs in the admin layout **and** inside every admin server action, since server actions are public POST endpoints.
+- **Comments:** one level of replies. `kind` = `question` or `comment`. Author name, avatar and admin flag are snapshotted on insert, so the list renders without Clerk API calls. Owners delete their own, admins delete any.
+- **Playback:** the original file is served from Cloudinary's CDN (no on-the-fly transform, which the free plan limits for large videos). Posters are a JPG frame at 2 s.
+- **Deleting** a lesson or module also destroys the Cloudinary asset(s).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Cloudinary free plan limits
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 25 monthly credits (storage + bandwidth + transforms share them), so 10 GB storage leaves room for bandwidth.
+- Max video file size on the free plan is 100 MB per file. Export lessons at 1080p H.264 to stay under it.
+
+## Planned: docs per lesson
+
+Add a `resources` table (`id`, `videoId` or `moduleId`, `title`, `publicId`, `resourceType: "raw" | "image"`, `bytes`, `position`) and reuse the same signed upload with `resource_type=raw` for PDFs.

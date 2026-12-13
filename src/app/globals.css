@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #f1efe9;
+  --line: #e6e2d8;
+  --fg: #1c2333;
+  --muted: #5d6676;
+  --ink: #1c2333;
+  --ink-fg: #ffffff;
+  --gold: #a46f0a;
+  --gold-bg: #fdf3e0;
+  --gold-line: #f2dcb2;
+
+  --blue-fg: #2563c9;  --blue-bg: #e9effc;  --blue-line: #c3d4f5;
+  --violet-fg: #7046c9; --violet-bg: #efeafb; --violet-line: #d6cbf3;
+  --green-fg: #157a55; --green-bg: #e6f4ee; --green-line: #bfe2d2;
+  --amber-fg: #a46f0a; --amber-bg: #fbf0dc; --amber-line: #efd6a6;
+  --teal-fg: #0e7490;  --teal-bg: #e2f2f6;  --teal-line: #b6dde8;
+  --slate-fg: #5d6676; --slate-bg: #eef0f3; --slate-line: #d5d9e0;
+  --red-fg: #c0392b;   --red-bg: #fbe9e7;   --red-line: #f1c4be;
 }
+
+.dark {
+  --bg: #0d1118;
+  --surface: #141a24;
+  --surface-2: #1a2130;
+  --line: #262e3d;
+  --fg: #e8ebf1;
+  --muted: #98a2b4;
+  --ink: #e8ebf1;
+  --ink-fg: #0d1118;
+  --gold: #e3a83e;
+  --gold-bg: #2a2214;
+  --gold-line: #4a3a1c;
+
+  --blue-fg: #7fa8f0;  --blue-bg: #17233a;  --blue-line: #27406b;
+  --violet-fg: #b39af0; --violet-bg: #211b36; --violet-line: #3b2f63;
+  --green-fg: #5fcf9f; --green-bg: #12261f; --green-line: #1f4637;
+  --amber-fg: #e3a83e; --amber-bg: #2a2214; --amber-line: #4a3a1c;
+  --teal-fg: #5cc3db;  --teal-bg: #10252c;  --teal-line: #1c4450;
+  --slate-fg: #a3acbd; --slate-bg: #1b212c; --slate-line: #2f3747;
+  --red-fg: #f08a7e;   --red-bg: #2c1716;   --red-line: #552a26;
+}
+
+.accent-blue   { --a-fg: var(--blue-fg);   --a-bg: var(--blue-bg);   --a-line: var(--blue-line); }
+.accent-violet { --a-fg: var(--violet-fg); --a-bg: var(--violet-bg); --a-line: var(--violet-line); }
+.accent-green  { --a-fg: var(--green-fg);  --a-bg: var(--green-bg);  --a-line: var(--green-line); }
+.accent-amber  { --a-fg: var(--amber-fg);  --a-bg: var(--amber-bg);  --a-line: var(--amber-line); }
+.accent-teal   { --a-fg: var(--teal-fg);   --a-bg: var(--teal-bg);   --a-line: var(--teal-line); }
+.accent-slate  { --a-fg: var(--slate-fg);  --a-bg: var(--slate-bg);  --a-line: var(--slate-line); }
+.accent-red    { --a-fg: var(--red-fg);    --a-bg: var(--red-bg);    --a-line: var(--red-line); }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-gold: var(--gold);
+  --color-gold-bg: var(--gold-bg);
+  --color-gold-line: var(--gold-line);
+  --color-a: var(--a-fg);
+  --color-a-bg: var(--a-bg);
+  --color-a-line: var(--a-line);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility eyebrow {
+  @apply text-[11px] font-bold uppercase tracking-[0.12em];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-ink-fg hover:opacity-90;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-surface text-fg hover:bg-surface-2;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-fg outline-none placeholder:text-muted/70 focus:border-[var(--blue-fg)] focus:ring-2 focus:ring-[var(--blue-line)];
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-fg;
+}
+@utility pill {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-a-line bg-a-bg px-2.5 py-1 text-xs font-medium text-fg;
 }
