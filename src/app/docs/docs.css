@@ -1,0 +1,693 @@
+/*
+  Student guide styles, ported from the original style.css to Tailwind v4.
+  Every class is prefixed with "d-" so it never collides with Tailwind utilities
+  (block, table, …) or the portal's own components (card, pill, eyebrow).
+  Colours come from the theme tokens in globals.css, so light and dark mode both work.
+*/
+@reference "../globals.css";
+
+@layer components {
+
+.doc {
+  --you: var(--blue-fg);
+  --youbg: var(--blue-bg);
+  --buy: var(--gold);
+  --buybg: var(--gold-bg);
+  --sys: var(--green-fg);
+  --sysbg: var(--green-bg);
+  --red: var(--red-fg);
+  --card: var(--surface);
+  @apply text-base leading-[1.55] text-fg;
+}
+:where(.doc) h1,
+:where(.doc) h2,
+:where(.doc) h3 {
+  @apply font-display leading-[1.2] tracking-[-0.01em];
+}
+:where(.doc) a {
+  color: inherit;
+}
+:where(.doc) svg {
+  display: block;
+}
+
+.d-wrap {
+  @apply mx-auto max-w-[1120px] px-6;
+}
+
+/* hero */
+.d-hero {
+  @apply pt-14 pb-[26px];
+}
+.d-hero.d-small {
+  @apply border-b border-line pt-10 pb-5;
+  background: linear-gradient(180deg, var(--s, var(--bg)), var(--bg));
+}
+.d-eyebrow {
+  @apply inline-flex items-center gap-1.5 text-[13px] font-semibold tracking-[0.08em] text-gold uppercase;
+}
+.d-eyebrow svg {
+  @apply size-4;
+}
+.d-hero h1 {
+  @apply mt-2.5 mb-3 max-w-[860px] text-[clamp(30px,4.6vw,48px)];
+}
+.d-hero p {
+  @apply m-0 max-w-[740px] text-lg text-muted;
+}
+.d-chips {
+  @apply mt-[18px] flex flex-wrap gap-2;
+}
+
+section.d-block {
+  @apply py-[30px];
+}
+section.d-block h2,
+.d-sec h2 {
+  @apply text-[26px];
+}
+.d-sec {
+  @apply pt-[26px] pb-1.5;
+}
+.d-sub {
+  @apply mt-2 mb-[18px] max-w-[760px] text-muted;
+}
+.d-small {
+  @apply text-[13px] text-muted;
+}
+.d-hero.d-small {
+  @apply text-base text-fg;
+}
+
+/* roles */
+.d-roles {
+  @apply mt-4 grid grid-cols-1 items-center gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr];
+}
+.d-role {
+  @apply rounded-[18px] border border-line bg-surface p-[22px] text-center;
+}
+.d-role .d-ic {
+  @apply mx-auto mb-3 grid size-16 place-items-center rounded-full;
+}
+.d-role .d-ic svg {
+  @apply size-8;
+}
+.d-ic.d-you { background: var(--youbg); color: var(--you); }
+.d-ic.d-buy { background: var(--buybg); color: var(--buy); }
+.d-ic.d-sys { background: var(--sysbg); color: var(--sys); }
+.d-role h3 {
+  @apply text-lg;
+}
+.d-role p {
+  @apply mt-1.5 mb-0 text-[15px] text-muted;
+}
+.d-plus {
+  @apply text-center font-display text-[26px] font-bold text-faint;
+}
+.d-bigrule {
+  @apply mt-[18px] flex items-center gap-4 rounded-2xl border border-gold-line bg-gold-bg px-5 py-4 text-[17px];
+}
+.d-bigrule .d-ri {
+  @apply size-11 rounded-xl;
+}
+.d-bigrule .d-ri svg {
+  @apply size-6;
+}
+.d-howcard {
+  @apply mb-[18px] rounded-[18px] border border-line bg-surface px-[22px] py-5;
+}
+svg.d-wide {
+  @apply h-auto w-full;
+}
+
+/* pills */
+.d-pill {
+  @apply inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1 align-middle text-sm font-medium whitespace-nowrap text-fg no-underline;
+  background: var(--s);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+}
+a.d-pill:hover {
+  border-color: var(--c);
+}
+.d-pill b {
+  @apply grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs text-white;
+  background: var(--c);
+}
+.dark .d-pill b {
+  @apply text-bg;
+}
+.d-pill.d-big {
+  @apply border-2 py-1.5 pr-4 pl-1.5 text-base font-bold;
+  border-color: var(--c);
+}
+.d-pill.d-big b {
+  @apply h-[30px] min-w-[30px] text-sm;
+}
+
+.d-ri {
+  @apply grid size-[30px] flex-none place-items-center rounded-[9px];
+}
+.d-ri svg {
+  @apply size-[17px];
+}
+.d-ri.d-you { background: var(--youbg); color: var(--you); }
+.d-ri.d-buy { background: var(--buybg); color: var(--buy); }
+.d-ri.d-sys { background: var(--sysbg); color: var(--sys); }
+.d-ri.d-out { background: var(--violet-bg); color: var(--violet-fg); }
+
+/* journey */
+.d-journey {
+  @apply rounded-[18px] border border-line bg-surface px-[22px] py-3.5;
+}
+.d-jrow {
+  @apply grid grid-cols-1 items-center gap-2 border-b border-dashed border-line py-3 md:grid-cols-[190px_1fr] md:gap-3.5;
+}
+.d-jrow:last-child {
+  @apply border-b-0;
+}
+.d-jlabel {
+  @apply text-sm font-bold no-underline;
+}
+.d-jlabel small {
+  @apply block text-xs font-medium text-muted;
+}
+.d-jchips {
+  @apply flex flex-wrap items-center gap-1.5;
+}
+.d-jarrow {
+  @apply inline-flex text-faint;
+}
+.d-jarrow svg {
+  @apply size-4;
+}
+
+/* doors */
+.d-doors {
+  @apply grid grid-cols-1 items-center gap-y-3.5 rounded-[18px] border border-line bg-surface p-6 md:grid-cols-[300px_110px_1fr] md:grid-rows-[repeat(3,auto)];
+}
+.d-door {
+  @apply col-start-1 grid grid-cols-[auto_1fr] items-center gap-x-3 rounded-[14px] border border-line px-4 py-3.5;
+}
+.d-door > svg {
+  @apply row-span-2 size-9 rounded-[10px] p-[7px];
+  color: var(--you);
+  background: var(--youbg);
+}
+.d-door span {
+  @apply text-sm text-muted;
+}
+.d-doors .d-merge {
+  @apply hidden size-full md:col-start-2 md:row-start-1 md:row-end-4 md:block;
+}
+.d-land {
+  @apply flex flex-col items-start gap-1.5 md:col-start-3;
+}
+.d-land.d-l1 {
+  @apply md:row-start-1 md:row-end-3;
+}
+.d-land.d-l2 {
+  @apply md:row-start-3;
+}
+
+/* readme + start */
+.d-readme {
+  @apply grid grid-cols-1 gap-3 md:grid-cols-3;
+}
+.d-readme > div {
+  @apply rounded-[14px] border border-line bg-surface px-4 py-3.5;
+}
+.d-readme p {
+  @apply mt-1.5 mb-0 text-[15px] text-muted;
+}
+.d-lbl {
+  @apply inline-block rounded-md bg-ink px-2 py-[3px] text-[11px] font-bold tracking-[0.08em] text-ink-fg uppercase;
+}
+.d-lbl.d-green {
+  background: var(--green-fg);
+  color: #fff;
+}
+.d-lbl.d-gold {
+  background: var(--gold);
+  color: #fff;
+}
+.d-startgrid {
+  @apply mt-[18px] grid grid-cols-1 gap-3 md:grid-cols-3;
+}
+.d-startcard {
+  @apply block rounded-[14px] border-l-[6px] px-[18px] py-3.5 no-underline transition-transform hover:-translate-y-px;
+  background: var(--s);
+  border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-left-color: var(--c);
+}
+.d-startcard small {
+  @apply block text-xs font-semibold tracking-[0.05em] uppercase;
+  color: var(--c);
+}
+.d-startcard b {
+  @apply font-display text-[17px];
+}
+
+/* legend */
+.d-legend {
+  @apply mt-[22px] mb-1 flex flex-wrap gap-x-[18px] gap-y-2.5 rounded-[14px] border border-line bg-surface px-4 py-3 text-sm text-muted;
+}
+.d-legend > span {
+  @apply inline-flex items-center gap-2;
+}
+.d-legend .d-ri {
+  @apply size-[26px];
+}
+.d-legend .d-ri svg {
+  @apply size-[15px];
+}
+
+/* stage card */
+.d-stage {
+  @apply my-[22px] scroll-mt-28 break-inside-avoid rounded-[20px] border border-line bg-surface px-6 pt-5 pb-[22px];
+}
+.d-progress {
+  @apply mb-4 grid grid-cols-20 gap-1;
+}
+.d-seg {
+  @apply h-1.5 rounded bg-line;
+}
+.d-seg.d-done {
+  background: color-mix(in srgb, var(--c) 35%, var(--surface));
+}
+.d-seg.d-now {
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--c);
+}
+.d-stagehead {
+  @apply flex items-center gap-4;
+}
+.d-num {
+  @apply grid size-[52px] flex-none place-items-center rounded-[14px] font-display text-[22px] font-bold text-white;
+  background: var(--c);
+}
+.dark .d-num {
+  @apply text-bg;
+}
+.d-kicker {
+  @apply text-xs font-semibold tracking-[0.06em] uppercase;
+  color: var(--c);
+}
+.d-stage h3 {
+  @apply text-2xl;
+}
+.d-wwh {
+  @apply mt-4 grid grid-cols-1 gap-3 md:grid-cols-2;
+}
+.d-wwh > div {
+  @apply rounded-[14px] px-4 py-3;
+  background: var(--s);
+}
+.d-wwh p {
+  @apply mt-1.5 mb-0 text-[15.5px];
+}
+.d-wwh .d-lbl,
+.d-howlabel .d-lbl,
+.d-pathlabel .d-lbl {
+  background: var(--c);
+  color: var(--surface);
+}
+.d-howlabel,
+.d-pathlabel {
+  @apply mt-4;
+}
+.d-cols {
+  @apply mt-2.5 grid grid-cols-1 gap-3 md:grid-cols-3;
+}
+.d-col {
+  @apply rounded-[14px] border border-line px-3.5 py-3;
+}
+.d-colhead {
+  @apply mb-2 flex items-center gap-2 text-[13px] font-bold tracking-[0.04em] uppercase;
+}
+.d-colhead svg {
+  @apply size-[18px];
+}
+.d-colhead.d-you { color: var(--you); }
+.d-colhead.d-buy { color: var(--buy); }
+.d-colhead.d-sys { color: var(--sys); }
+.d-row {
+  @apply flex items-center gap-2.5 py-[5px] text-[15px] leading-[1.35];
+}
+.d-row.d-muted {
+  @apply text-muted italic;
+}
+.d-row.d-muted .d-ri {
+  @apply bg-surface-2 text-faint;
+}
+.d-fills {
+  @apply mt-3.5 flex flex-wrap items-center gap-2;
+}
+.d-flabel {
+  @apply mr-1 text-xs font-bold tracking-[0.05em] text-gold uppercase;
+}
+.d-fchip {
+  @apply inline-flex flex-wrap items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3 py-[5px] text-sm text-fg;
+}
+.d-fchip svg {
+  @apply size-[15px] text-gold;
+}
+.d-before {
+  @apply mt-3.5 rounded-[14px] border px-4 py-3;
+  background: var(--green-bg);
+  border-color: var(--green-line);
+}
+.d-before b {
+  @apply text-[13px] tracking-[0.05em] uppercase;
+  color: var(--green-fg);
+}
+.d-before ul {
+  @apply mt-2 mb-0 flex list-none flex-wrap gap-x-[18px] gap-y-2 p-0;
+}
+.d-before li {
+  @apply flex items-center gap-1.5 text-[15px];
+}
+.d-before li svg {
+  @apply size-[18px];
+  color: var(--green-fg);
+}
+.d-moves {
+  @apply mt-2.5 mb-1 flex flex-col flex-wrap items-start gap-3 rounded-2xl border border-dashed border-line-strong bg-surface-2 p-4 md:flex-row md:items-center md:gap-0;
+}
+.d-moves.d-end {
+  @apply gap-4;
+}
+.d-finish {
+  @apply inline-flex items-center gap-2 font-bold text-gold;
+}
+.d-finish svg {
+  @apply size-[22px];
+}
+.d-branches {
+  @apply flex min-w-0 flex-1 flex-col gap-2.5;
+}
+.d-branch {
+  @apply flex min-w-0 flex-wrap items-center gap-2.5 md:flex-nowrap;
+}
+.d-line {
+  @apply relative hidden h-0 min-w-4 flex-[1_1_20px] border-t-2 border-dashed border-line-strong md:block;
+}
+.d-branch.d-main .d-line {
+  border-top: 3px solid var(--c);
+}
+.d-line.d-arrow {
+  flex: 0 0 26px;
+}
+.d-line.d-arrow::after {
+  content: "";
+  @apply absolute -top-[7px] -right-px border-[6px] border-r-0 border-transparent;
+  border-left: 8px solid var(--line-strong);
+}
+.d-branch.d-main .d-line.d-arrow::after {
+  border-left-color: var(--c);
+  top: -7.5px;
+}
+.d-usual,
+.d-alt {
+  @apply rounded-md px-[7px] py-0.5 text-[11px] font-bold tracking-[0.05em] whitespace-nowrap uppercase;
+}
+.d-usual {
+  background: var(--c);
+  color: var(--surface);
+}
+.d-alt {
+  @apply bg-hover text-muted;
+}
+.d-actor {
+  @apply inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-[13px] font-semibold whitespace-nowrap;
+}
+.d-actor svg {
+  @apply size-[26px] rounded-full p-[5px];
+  color: var(--surface);
+}
+.d-actor em {
+  @apply not-italic;
+}
+.d-actor.d-you { background: var(--youbg); color: var(--you); }
+.d-actor.d-you svg { background: var(--you); }
+.d-actor.d-auto { background: var(--sysbg); color: var(--sys); }
+.d-actor.d-auto svg { background: var(--sys); }
+.d-cond {
+  @apply text-[13px] text-muted;
+}
+.d-tip {
+  @apply mt-3.5 flex items-start gap-2.5 rounded-xl border border-gold-line bg-gold-bg px-3.5 py-2.5 text-[15px];
+}
+.d-tip svg {
+  @apply mt-px size-5 flex-none text-gold;
+}
+
+/* forms */
+.d-formcard {
+  @apply my-[18px] grid grid-cols-1 gap-6 rounded-[20px] border border-t-[6px] border-line bg-surface p-[22px] md:grid-cols-[320px_1fr];
+  border-top-color: var(--c);
+}
+.d-formart {
+  @apply grid place-items-center rounded-2xl p-[18px];
+  background: color-mix(in srgb, var(--c) 8%, var(--surface));
+}
+.d-mock {
+  @apply h-auto w-full max-w-[280px];
+  filter: drop-shadow(0 8px 18px rgba(29, 36, 51, 0.18));
+}
+.d-forminfo h3 {
+  @apply mt-1.5 mb-3.5 text-[22px];
+}
+.d-facts {
+  @apply grid grid-cols-1 gap-2.5 md:grid-cols-2;
+}
+.d-facts > div {
+  @apply grid grid-cols-[auto_1fr] gap-x-2.5 rounded-xl border border-line px-3 py-2.5;
+}
+.d-facts span {
+  @apply row-span-2 grid size-[30px] place-items-center rounded-[9px];
+  background: color-mix(in srgb, var(--c) 12%, var(--surface));
+  color: var(--c);
+}
+.d-facts span svg {
+  @apply size-4;
+}
+.d-facts b {
+  @apply text-xs tracking-[0.05em] text-muted uppercase;
+}
+.d-facts p {
+  @apply mt-0.5 mb-0 text-[14.5px];
+}
+.d-gives {
+  @apply mt-3.5 rounded-xl bg-surface-2 px-4 py-3;
+}
+.d-gives b {
+  @apply text-[13px] tracking-[0.05em] uppercase;
+  color: var(--c);
+}
+.d-gives ul {
+  @apply mt-2 mb-0 columns-1 gap-7 pl-[18px] text-[15px] md:columns-2;
+  list-style: disc;
+}
+.d-gives li {
+  @apply mb-1 break-inside-avoid;
+}
+.d-order {
+  @apply flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-4;
+}
+.d-formtag {
+  @apply inline-flex items-center gap-1.5 rounded-[10px] border-2 bg-surface px-3 py-[5px] text-sm font-bold;
+  border-color: var(--c);
+  color: var(--c);
+}
+.d-formtag svg {
+  @apply size-[18px];
+}
+.d-scens {
+  @apply mt-3.5 mb-1.5 grid grid-cols-2 gap-2.5 md:grid-cols-4;
+}
+.d-scen {
+  @apply rounded-[14px] border border-line bg-surface px-3.5 py-3;
+}
+.d-scen b {
+  @apply text-sm;
+}
+.d-scen p {
+  @apply mt-1 mb-0 text-sm text-muted;
+}
+.d-timeline {
+  @apply relative my-[22px] grid grid-cols-2 gap-4 rounded-[18px] border border-line bg-surface px-3 pt-[26px] pb-[22px] md:grid-cols-5 md:gap-0;
+}
+.d-timeline::before {
+  content: "";
+  @apply absolute top-[54px] right-[10%] left-[10%] hidden h-[3px] bg-line md:block;
+}
+.d-titem {
+  @apply relative flex flex-col items-center gap-1.5 text-center;
+}
+.d-tdot {
+  @apply grid size-14 place-items-center rounded-full border-[3px] border-surface bg-surface;
+  color: var(--c);
+  box-shadow: 0 0 0 2px var(--c);
+}
+.d-tdot svg {
+  @apply size-[26px];
+}
+.d-tname {
+  @apply font-display text-[15px] font-bold;
+}
+.d-rulebox {
+  @apply my-4 flex items-start gap-3.5 rounded-2xl border px-[18px] py-4 text-[15.5px];
+  background: var(--red-bg);
+  border-color: var(--red-line);
+}
+.d-rulebox > svg {
+  @apply size-[26px] flex-none;
+  color: var(--red);
+}
+
+.d-tstage .d-pill {
+  @apply text-center whitespace-normal;
+}
+
+/* team, backs */
+.d-team {
+  @apply grid grid-cols-2 gap-3 md:grid-cols-4;
+}
+.d-tm {
+  @apply rounded-[14px] border border-line bg-surface p-3.5;
+}
+.d-tm b {
+  @apply mt-2 block;
+}
+.d-tm p {
+  @apply mt-1 mb-0 text-sm text-muted;
+}
+.d-backs {
+  @apply grid gap-2.5;
+}
+.d-backrow {
+  @apply flex items-start gap-3.5 rounded-[14px] border border-line bg-surface px-4 py-3.5;
+}
+.d-backrow > svg {
+  @apply mt-0.5 size-[26px] flex-none text-gold;
+}
+.d-backrow p {
+  @apply mt-1 mb-0 text-muted;
+}
+
+/* exits */
+.d-cmp {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-2;
+}
+.d-cmpcard {
+  @apply scroll-mt-28 rounded-[18px] border border-t-[6px] border-line bg-surface px-[22px] py-5;
+  border-top-color: var(--c);
+}
+.d-cmpcard h3 {
+  @apply flex items-center gap-2.5 text-[22px];
+}
+.d-table {
+  @apply overflow-hidden rounded-2xl border border-line bg-surface;
+}
+.d-tr {
+  @apply grid grid-cols-1 items-center gap-3 border-b border-line px-4 py-3 text-[14.5px] md:grid-cols-[1.3fr_1.2fr_2fr_0.8fr];
+}
+.d-tr span {
+  @apply flex flex-wrap gap-1.5;
+}
+.d-tr:last-child {
+  @apply border-b-0;
+}
+.d-tr.d-th {
+  @apply hidden bg-surface-2 text-xs font-bold tracking-[0.05em] text-muted uppercase md:grid;
+}
+.d-anytime {
+  @apply grid grid-cols-1 gap-3.5 md:grid-cols-2;
+}
+.d-card {
+  @apply flex items-center gap-3.5 rounded-2xl border border-line bg-surface px-[18px] py-4;
+}
+.d-card .d-ri {
+  @apply size-10;
+}
+.d-card .d-ri svg {
+  @apply size-[22px];
+}
+
+/* money */
+.d-paygrid {
+  @apply my-2.5 grid grid-cols-2 gap-3 md:grid-cols-4;
+}
+.d-pay {
+  @apply relative rounded-2xl border border-t-[5px] border-line bg-surface p-4;
+  border-top-color: var(--green-fg);
+}
+.d-pay.d-house {
+  border-top-color: var(--teal-fg);
+}
+.d-pnum {
+  @apply absolute top-3 right-3 grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-ink-fg;
+}
+.d-pay b {
+  @apply block font-display text-[17px];
+}
+.d-pay small {
+  @apply text-muted;
+}
+.d-pay p {
+  @apply mt-2 mb-0 text-[14.5px];
+}
+
+/* rules */
+.d-rulegrid,
+.d-outgrid {
+  @apply grid grid-cols-1 gap-3 md:grid-cols-2;
+}
+.d-bigrulecard,
+.d-outcard {
+  @apply flex items-start gap-3.5 rounded-2xl border border-line bg-surface px-4 py-3.5;
+}
+.d-bigrulecard {
+  border-left: 5px solid var(--red);
+}
+.d-bigrulecard p,
+.d-outcard p {
+  @apply mt-1 mb-0 text-[14.5px] text-muted;
+}
+.d-fsteps {
+  @apply grid grid-cols-2 gap-2.5 md:grid-cols-5;
+}
+.d-fstep {
+  @apply relative flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-surface px-3 py-4 text-center;
+}
+.d-fnum {
+  @apply absolute top-2.5 left-2.5 grid size-[22px] place-items-center rounded-full bg-ink text-xs font-bold text-ink-fg;
+}
+.d-fic {
+  @apply grid size-11 place-items-center rounded-xl border border-gold-line bg-gold-bg text-gold;
+}
+.d-fic svg {
+  @apply size-[22px];
+}
+.d-fstep b {
+  @apply text-sm leading-[1.3];
+}
+.d-fstep span {
+  @apply text-xs text-muted;
+}
+.d-setupgrid {
+  @apply grid grid-cols-1 gap-3 md:grid-cols-3;
+}
+.d-sitem {
+  @apply flex items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3.5 text-[15px];
+}
+
+@media print {
+  .doc-nav,
+  .doc-pn {
+    display: none;
+  }
+}
+}

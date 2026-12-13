@@ -15,6 +15,9 @@ export async function SiteHeader() {
           <Link href="/learn" className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:text-fg">
             Lessons
           </Link>
+          <Link href="/docs" className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:text-fg">
+            Docs
+          </Link>
           {viewer?.isAdmin && (
             <Link href="/admin" className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:text-fg">
               Admin

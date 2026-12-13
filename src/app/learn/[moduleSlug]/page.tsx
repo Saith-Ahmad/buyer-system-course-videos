@@ -1,7 +1,8 @@
-import { ArrowLeft, PlayCircle } from "lucide-react";
+import { ArrowLeft, BookOpen, PlayCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { moduleDocs } from "@/content/docs/registry";
 import { getModuleBySlug } from "@/lib/queries";
 import { posterSrc } from "@/lib/media";
 import { cn, formatDuration, formatTotal } from "@/lib/utils";
@@ -37,6 +38,11 @@ export default async function ModulePage({ params }: Props) {
           {mod.videos.length} {mod.videos.length === 1 ? "lesson" : "lessons"}
           {total > 0 && ` · ${formatTotal(total)}`}
         </p>
+        {moduleDocs[mod.slug] && (
+          <Link href={moduleDocs[mod.slug]} className="btn-ghost mt-5">
+            <BookOpen className="size-4" /> Read the written guide
+          </Link>
+        )}
       </header>
 
       {mod.videos.length === 0 ? (

@@ -49,9 +49,9 @@ export default async function LandingPage() {
             <Link href="/learn" className="btn-primary">
               <PlayCircle className="size-4" /> Start watching
             </Link>
-            <a href="#how" className="btn-ghost">
-              How it works
-            </a>
+            <Link href="/docs/buyer" className="btn-ghost">
+              Read the guide
+            </Link>
           </div>
           <p className="mt-4 text-sm text-muted">Free to watch. Sign in only to comment or ask a question.</p>
         </div>
@@ -188,7 +188,7 @@ export default async function LandingPage() {
         <div className="grid gap-3 md:grid-cols-3">
           <Feature icon={<PlayCircle className="size-5" />} accent="blue" title="Watch for free" text="Every lesson is open. No account needed to learn the system." />
           <Feature icon={<MessageCircleQuestion className="size-5" />} accent="violet" title="Ask under any lesson" text="Sign in to comment or ask a question. Answers stay for the next student." />
-          <Feature icon={<FileText className="size-5" />} accent="green" title="Docs are coming" text="Checklists, forms and guides will sit right next to each lesson." />
+          <Feature icon={<FileText className="size-5" />} accent="green" title="Read the written guide" text="Every stage, form and payment, laid out step by step." href="/docs/buyer" />
         </div>
       </section>
 
@@ -254,12 +254,20 @@ function Plus() {
   return <span className="hidden self-center text-xl text-muted/60 md:block">+</span>;
 }
 
-function Feature({ icon, accent, title, text }: { icon: React.ReactNode; accent: string; title: string; text: string }) {
-  return (
-    <div className={cn(`accent-${accent}`, "card p-5")}>
+function Feature({ icon, accent, title, text, href }: { icon: React.ReactNode; accent: string; title: string; text: string; href?: string }) {
+  const inner = (
+    <>
       <span className="grid size-10 place-items-center rounded-lg bg-a-bg text-a">{icon}</span>
       <h3 className="mt-3 font-extrabold">{title}</h3>
       <p className="mt-1 text-sm text-muted">{text}</p>
-    </div>
+    </>
+  );
+  const cls = cn(`accent-${accent}`, "card block p-5");
+  return href ? (
+    <Link href={href} className={cn(cls, "transition hover:border-a-line")}>
+      {inner}
+    </Link>
+  ) : (
+    <div className={cls}>{inner}</div>
   );
 }

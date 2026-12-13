@@ -47,6 +47,8 @@ Add the same variables in Vercel → Project → Settings → Environment Variab
 | `/learn/[module]/[lesson]` | Public (comment = signed in) | Player, module sidebar, Q&A |
 | `/admin` | Admin | Stats, modules CRUD, lessons table, publish toggle |
 | `/admin/upload` | Admin | Upload a lesson |
+| `/docs` | Public | All guides (Homebuyer live, Seller + Referral "coming soon") |
+| `/docs/buyer`, `/docs/buyer/[page]` | Public | Homebuyer System student guide (10 pages) |
 | `/sign-in`, `/sign-up` | Public | Clerk |
 
 ## Architecture notes
@@ -62,6 +64,20 @@ Add the same variables in Vercel → Project → Settings → Environment Variab
 - 25 monthly credits (storage + bandwidth + transforms share them), so 10 GB storage leaves room for bandwidth.
 - Max video file size on the free plan is 100 MB per file. Export lessons at 1080p H.264 to stay under it.
 
-## Planned: docs per lesson
+## Docs (student guides)
+
+- Content lives in `src/content/docs/<track>/*.tsx`, one React component per page. The buyer guide was generated from the original HTML export with `scripts/convert-docs.mjs` (links rewritten to `/docs/buyer/...`, hard-coded colours swapped for theme variables). After that, edit the TSX directly.
+- Styles: `src/app/docs/docs.css`, the original stylesheet ported to Tailwind v4 (`@apply` + the portal's theme tokens) inside `@layer components`. All classes are prefixed `d-` so they never clash with Tailwind utilities like `block` or `table`.
+- Light and dark mode come from the same tokens as the rest of the site. The phone mock-ups of the forms stay light on purpose (they picture a real screen).
+- `src/content/docs/registry.ts` lists the tracks and their pages (order, nav label, title). It drives the docs nav, prev/next links and static params.
+
+### Adding the Seller or Referral guide
+
+1. Export the guide as HTML, then run `node scripts/convert-docs.mjs <html-folder> src/content/docs/seller` (adjust the `pages` list and `BASE` at the top of the script first).
+2. Import the pages in `registry.ts`, fill the `pages` array of the `seller` track and set `status: "live"`.
+
+Lesson modules whose slug matches an entry in `moduleDocs` (in `registry.ts`) show a "Read the written guide" button.
+
+## Planned: files per lesson
 
 Add a `resources` table (`id`, `videoId` or `moduleId`, `title`, `publicId`, `resourceType: "raw" | "image"`, `bytes`, `position`) and reuse the same signed upload with `resource_type=raw` for PDFs.

@@ -3,25 +3,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f6f5f1;
+  --bg: #f7f6f2;
   --surface: #ffffff;
   --surface-2: #f1efe9;
-  --line: #e6e2d8;
-  --fg: #1c2333;
-  --muted: #5d6676;
-  --ink: #1c2333;
+  --line: #e5e3dc;
+  --fg: #1d2433;
+  --muted: #5b6475;
+  --ink: #1d2433;
   --ink-fg: #ffffff;
-  --gold: #a46f0a;
-  --gold-bg: #fdf3e0;
-  --gold-line: #f2dcb2;
+  --gold: #a8791f;
+  --gold-bg: #fff8e8;
+  --gold-line: #f0dfb4;
 
-  --blue-fg: #2563c9;  --blue-bg: #e9effc;  --blue-line: #c3d4f5;
-  --violet-fg: #7046c9; --violet-bg: #efeafb; --violet-line: #d6cbf3;
-  --green-fg: #157a55; --green-bg: #e6f4ee; --green-line: #bfe2d2;
-  --amber-fg: #a46f0a; --amber-bg: #fbf0dc; --amber-line: #efd6a6;
-  --teal-fg: #0e7490;  --teal-bg: #e2f2f6;  --teal-line: #b6dde8;
-  --slate-fg: #5d6676; --slate-bg: #eef0f3; --slate-line: #d5d9e0;
-  --red-fg: #c0392b;   --red-bg: #fbe9e7;   --red-line: #f1c4be;
+  --blue-fg: #2f6fde;  --blue-bg: #eaf1fd;  --blue-line: #c6d8f8;
+  --violet-fg: #7a4fd6; --violet-bg: #f1ecfc; --violet-line: #d9cdf5;
+  --green-fg: #13865f; --green-bg: #e6f5ee; --green-line: #bfe6d1;
+  --amber-fg: #b8740c; --amber-bg: #fbf1df; --amber-line: #f0dbb0;
+  --teal-fg: #0e7490;  --teal-bg: #e3f4f8;  --teal-line: #b6dde8;
+  --slate-fg: #6b7280; --slate-bg: #f0f1f3; --slate-line: #d5d9e0;
+  --red-fg: #c2413a;   --red-bg: #fbeceb;   --red-line: #f1c7c3;
+  --line-strong: #d9d6cc;
+  --faint: #9aa3b2;
+  --hover: #ecebe4;
 }
 
 .dark {
@@ -44,6 +47,9 @@
   --teal-fg: #5cc3db;  --teal-bg: #10252c;  --teal-line: #1c4450;
   --slate-fg: #a3acbd; --slate-bg: #1b212c; --slate-line: #2f3747;
   --red-fg: #f08a7e;   --red-bg: #2c1716;   --red-line: #552a26;
+  --line-strong: #364052;
+  --faint: #6b7588;
+  --hover: #1f2635;
 }
 
 .accent-blue   { --a-fg: var(--blue-fg);   --a-bg: var(--blue-bg);   --a-line: var(--blue-line); }
@@ -59,6 +65,9 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-faint: var(--faint);
+  --color-hover: var(--hover);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-ink: var(--ink);
@@ -70,7 +79,7 @@
   --color-a-bg: var(--a-bg);
   --color-a-line: var(--a-line);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-manrope);
+  --font-display: var(--font-sora);
 }
 
 html {
@@ -88,7 +97,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-sora), system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
