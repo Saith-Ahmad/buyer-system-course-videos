@@ -57,9 +57,9 @@ export default async function ModulePage({ params }: Props) {
             <li key={v.id}>
               <Link
                 href={`/learn/${mod.slug}/${v.slug}`}
-                className="card group flex items-center gap-4 p-3 pr-5 transition hover:border-a-line"
+                className="card group flex flex-col gap-3 p-3 transition hover:border-a-line sm:flex-row sm:items-center sm:gap-4 sm:pr-5"
               >
-                <div className="relative aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-surface-2 sm:w-52">
+                <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-lg bg-surface-2 sm:w-52">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={posterSrc(v, 480)} alt="" className="size-full object-cover" loading="lazy" />
                   <span className="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white">
