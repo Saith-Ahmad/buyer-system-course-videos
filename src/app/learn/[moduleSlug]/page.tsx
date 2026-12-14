@@ -13,7 +13,11 @@ type Props = { params: Promise<{ moduleSlug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const mod = await getModuleBySlug((await params).moduleSlug);
-  return { title: mod?.title ?? "Module" };
+  if (!mod) return { title: "Module" };
+  return {
+    title: mod.title,
+    description: mod.description || `${mod.title} — video lessons in the Vision Control usage guide.`,
+  };
 }
 
 export default async function ModulePage({ params }: Props) {

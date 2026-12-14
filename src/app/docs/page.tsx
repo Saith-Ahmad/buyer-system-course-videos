@@ -4,7 +4,10 @@ import Link from "next/link";
 import { tracks } from "@/content/docs/registry";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Docs" };
+export const metadata: Metadata = {
+  title: "Docs",
+  description: "Written step-by-step guides for every stage of the homebuyer system — read alongside the video lessons or on their own.",
+};
 
 export default function DocsHome() {
   return (

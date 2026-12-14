@@ -7,7 +7,10 @@ import { listModulesWithVideos } from "@/lib/queries";
 import { cn, formatDuration, formatTotal } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Lessons" };
+export const metadata: Metadata = {
+  title: "Lessons",
+  description: "Browse all Vision Control video lessons — from account setup to running your homebuyer business daily.",
+};
 
 export default async function LearnPage() {
   const modules = await listModulesWithVideos({ maxVideos: 5 });

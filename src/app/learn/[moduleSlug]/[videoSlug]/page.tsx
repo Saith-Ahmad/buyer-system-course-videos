@@ -21,7 +21,11 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await load(params);
-  return { title: data?.video.title ?? "Lesson" };
+  if (!data) return { title: "Lesson" };
+  return {
+    title: data.video.title,
+    description: data.video.description || `${data.video.title} — ${data.mod.title} lesson in the Vision Control usage guide.`,
+  };
 }
 
 export default async function LessonPage({ params }: Props) {
