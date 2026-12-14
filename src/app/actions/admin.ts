@@ -132,7 +132,7 @@ export async function createVideo(input: {
   const publicId = z.string().startsWith(`${uploadFolder}/`).parse(input.publicId);
 
   // Trust Cloudinary, not the browser, for the asset metadata.
-  const asset = await cloudinary.api.resource(publicId, { resource_type: "video" });
+  const asset = await cloudinary.api.resource(publicId, { resource_type: "video", media_metadata: true });
 
   const db = getDb();
   const [last] = await db

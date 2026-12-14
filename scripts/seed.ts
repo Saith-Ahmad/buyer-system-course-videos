@@ -1,4 +1,6 @@
-import "dotenv/config";
+import { config } from "dotenv";
+config({ path: ".env.local" });
+config();
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { type Accent, modules } from "../src/lib/db/schema";
@@ -24,5 +26,8 @@ const data = raw.map((m, i) => ({
   slug: m.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
 }));
 
-await db.insert(modules).values(data).onConflictDoNothing({ target: modules.slug });
-console.log(`Seeded ${data.length} modules.`);
+async function main() {
+  await db.insert(modules).values(data).onConflictDoNothing({ target: modules.slug });
+  console.log(`Seeded ${data.length} modules.`);
+}
+main();

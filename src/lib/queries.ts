@@ -72,3 +72,32 @@ export async function countComments() {
   const [row] = await db.select({ n: count() }).from(comments);
   return row?.n ?? 0;
 }
+
+export async function listModulesWithVideos(opts: { maxVideos?: number } = {}) {
+  const db = getDb();
+  const mods = await db.query.modules.findMany({
+    orderBy: [asc(modules.position), asc(modules.createdAt)],
+    with: {
+      videos: {
+        where: eq(videos.published, true),
+        orderBy: [asc(videos.position), asc(videos.createdAt)],
+      },
+    },
+  });
+  const limit = opts.maxVideos ?? 5;
+  return mods.map((m) => ({
+    ...m,
+    videoCount: m.videos.length,
+    totalSec: m.videos.reduce((n, v) => n + v.durationSec, 0),
+    videos: m.videos.slice(0, limit),
+  }));
+}
+
+export async function getFirstVideo() {
+  const db = getDb();
+  return db.query.videos.findFirst({
+    where: eq(videos.published, true),
+    orderBy: [asc(videos.position), asc(videos.createdAt)],
+    with: { module: { columns: { title: true, slug: true, accent: true, eyebrow: true, position: true } } },
+  });
+}

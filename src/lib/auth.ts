@@ -1,12 +1,8 @@
 import "server-only";
 import { auth, currentUser } from "@clerk/nextjs/server";
-
-function adminEmails(): string[] {
-  return (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-}
+import { eq } from "drizzle-orm";
+import { getDb } from "@/lib/db";
+import { users } from "@/lib/db/schema";
 
 export type Viewer = {
   id: string;
@@ -15,27 +11,40 @@ export type Viewer = {
   isAdmin: boolean;
 };
 
-/** Returns the signed-in user, or null. Admin = verified email listed in ADMIN_EMAILS. */
 export async function getViewer(): Promise<Viewer | null> {
   const { userId } = await auth();
   if (!userId) return null;
   const user = await currentUser();
   if (!user) return null;
 
-  const allowed = adminEmails();
-  const isAdmin = user.emailAddresses.some(
-    (e) =>
-      e.verification?.status === "verified" &&
-      allowed.includes(e.emailAddress.toLowerCase()),
-  );
+  const email =
+    user.primaryEmailAddress?.emailAddress ??
+    user.emailAddresses[0]?.emailAddress;
+  if (!email) return null;
 
   const name =
     [user.firstName, user.lastName].filter(Boolean).join(" ") ||
     user.username ||
-    user.primaryEmailAddress?.emailAddress.split("@")[0] ||
+    email.split("@")[0] ||
     "Member";
 
-  return { id: user.id, name, image: user.imageUrl ?? null, isAdmin };
+  const db = getDb();
+  let dbUser = await db.query.users.findFirst({
+    where: eq(users.id, userId),
+  });
+
+  if (!dbUser) {
+    const [inserted] = await db
+      .insert(users)
+      .values({ id: userId, email: email.toLowerCase(), name })
+      .onConflictDoNothing({ target: users.id })
+      .returning();
+    dbUser = inserted ?? await db.query.users.findFirst({ where: eq(users.id, userId) });
+  }
+
+  const isAdmin = dbUser?.role === "admin";
+
+  return { id: userId, name, image: user.imageUrl ?? null, isAdmin };
 }
 
 export async function requireAdmin(): Promise<Viewer> {

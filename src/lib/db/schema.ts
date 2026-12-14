@@ -12,6 +12,21 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+export const userRoleEnum = pgEnum("user_role", ["member", "admin"]);
+
+export const users = pgTable("users", {
+  id: text("id").primaryKey(), // Clerk user ID
+  email: text("email").notNull(),
+  name: text("name").notNull().default(""),
+  role: userRoleEnum("role").notNull().default("member"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("users_email_idx").on(t.email),
+]);
+
+export type User = typeof users.$inferSelect;
+export type UserRole = (typeof userRoleEnum.enumValues)[number];
+
 export const accentEnum = pgEnum("accent", [
   "blue",
   "violet",
@@ -80,6 +95,8 @@ export const comments = pgTable(
   },
   (t) => [index("comments_video_idx").on(t.videoId, t.createdAt)],
 );
+
+export const usersRelations = relations(users, () => ({}));
 
 export const modulesRelations = relations(modules, ({ many }) => ({
   videos: many(videos),

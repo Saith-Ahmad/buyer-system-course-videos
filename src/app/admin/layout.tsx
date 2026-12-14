@@ -1,5 +1,6 @@
 import { ShieldAlert } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -7,14 +8,17 @@ export const dynamic = "force-dynamic";
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const viewer = await getViewer();
 
-  if (!viewer?.isAdmin) {
+  if (!viewer) {
+    redirect("/sign-in");
+  }
+
+  if (!viewer.isAdmin) {
     return (
       <div className="mx-auto max-w-lg px-5 pt-20 text-center">
         <ShieldAlert className="mx-auto size-10 text-[var(--red-fg)]" />
         <h1 className="mt-4 text-2xl font-extrabold">Admins only</h1>
         <p className="mt-2 text-muted">
-          Your account does not have admin access. Admin access is given to verified emails listed in the server
-          settings.
+          Your account does not have admin access. An existing admin can promote your account.
         </p>
         <Link href="/learn" className="btn-primary mt-6">Back to lessons</Link>
       </div>
